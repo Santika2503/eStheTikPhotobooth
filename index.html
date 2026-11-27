@@ -1,4 +1,3 @@
-html
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -43,11 +42,12 @@ html
 
         /* Video Filter Styles */
         .filter-natural { filter: none; }
-        .filter-korean-blush { filter: brightness(1.08) contrast(1.02) saturate(1.25) sepia(0.08); }
-        .filter-blushing-pink { filter: brightness(1.06) contrast(0.98) saturate(1.3) hue-rotate(-10deg); }
-        .filter-soft-glow { filter: brightness(1.12) contrast(0.95) saturate(1.1); }
-        .filter-vintage-warm { filter: sepia(0.3) contrast(1.05) brightness(1.02) saturate(0.9); }
-        .filter-bw-aesthetic { filter: grayscale(1) contrast(1.2) brightness(0.96); }
+        .filter-korean-blush { filter: brightness(1.08) contrast(1.02) saturate(1.28) sepia(0.06); }
+        .filter-douyin-glam { filter: brightness(1.12) contrast(1.04) saturate(1.35) hue-rotate(-8deg); }
+        .filter-blushing-pink { filter: brightness(1.06) contrast(0.98) saturate(1.3) hue-rotate(-15deg); }
+        .filter-soft-glow { filter: brightness(1.14) contrast(0.94) saturate(1.1); }
+        .filter-vintage-warm { filter: sepia(0.32) contrast(1.05) brightness(1.02) saturate(0.92); }
+        .filter-bw-aesthetic { filter: grayscale(1) contrast(1.22) brightness(0.96); }
 
         /* Screen Flash Animation */
         @keyframes flash-anim {
@@ -200,12 +200,13 @@ html
                             </div>
                         </div>
 
-                        <!-- Filter Selector Pills -->
+                        <!-- Filter & Makeup Selector Pills -->
                         <div class="mt-5">
-                            <label class="text-xs font-bold text-slate-500 uppercase tracking-wider block mb-2">Filter Visual & Tone Wajah</label>
+                            <label class="text-xs font-bold text-slate-500 uppercase tracking-wider block mb-2">Filter & Makeup Preset Real-Time</label>
                             <div class="flex items-center gap-2 overflow-x-auto pb-2">
                                 <button data-filter="filter-natural" class="filter-btn active-filter border-2 border-pink-500 bg-white text-slate-900 px-3 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition">✨ Natural Clear</button>
                                 <button data-filter="filter-korean-blush" class="filter-btn border-2 border-transparent bg-slate-100 text-slate-700 px-3 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition">🌸 Korean Blush</button>
+                                <button data-filter="filter-douyin-glam" class="filter-btn border-2 border-transparent bg-slate-100 text-slate-700 px-3 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition">💄 Douyin Soft Glam</button>
                                 <button data-filter="filter-blushing-pink" class="filter-btn border-2 border-transparent bg-slate-100 text-slate-700 px-3 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition">💖 Blushing Pink</button>
                                 <button data-filter="filter-soft-glow" class="filter-btn border-2 border-transparent bg-slate-100 text-slate-700 px-3 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition">👑 Soft Glow</button>
                                 <button data-filter="filter-vintage-warm" class="filter-btn border-2 border-transparent bg-slate-100 text-slate-700 px-3 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition">🎞️ Vintage Warm</button>
@@ -296,8 +297,11 @@ html
                         <div class="flex justify-center bg-slate-100/70 p-3 md:p-4 rounded-2xl border border-slate-200/60 overflow-hidden shadow-inner">
                             
                             <!-- Dynamic Layout Container -->
-                            <div id="previewFrame" class="relative transition-all duration-300 w-full max-w-[300px] shadow-2xl rounded-sm p-4 text-slate-800 flex flex-col items-center bg-white">
+                            <div id="previewFrame" class="relative transition-all duration-300 w-full max-w-[320px] shadow-2xl rounded-lg p-4 text-slate-800 flex flex-col items-center bg-white border border-slate-200">
                                 
+                                <!-- Decorative Template Background Overlays -->
+                                <div id="templateBgOverlay" class="absolute inset-0 pointer-events-none z-0 rounded-lg overflow-hidden"></div>
+
                                 <!-- Draggable Stickers Overlay Container -->
                                 <div id="stickerLayer" class="absolute inset-0 z-20 overflow-hidden pointer-events-none"></div>
 
@@ -393,6 +397,7 @@ html
         const previewDateText = document.getElementById('previewDateText');
         const photoCountBadge = document.getElementById('photoCountBadge');
         const previewFrame = document.getElementById('previewFrame');
+        const templateBgOverlay = document.getElementById('templateBgOverlay');
         const photosGrid = document.getElementById('photosGrid');
         const stickerLayer = document.getElementById('stickerLayer');
         const clearStickersBtn = document.getElementById('clearStickersBtn');
@@ -404,6 +409,75 @@ html
         const today = new Date();
         const formattedDate = today.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }).toUpperCase();
         previewDateText.innerText = formattedDate;
+
+        // Draw Illustrated Template Graphics dynamically for Preview & Cards
+        function drawTemplateVisual(tmplId, containerEl) {
+            containerEl.innerHTML = '';
+            
+            if (tmplId === 'ticket-cinema') {
+                containerEl.innerHTML = `
+                    <div class="absolute inset-0 bg-[#fbf3d5] p-3 border-2 border-dashed border-amber-800/40 flex flex-col justify-between">
+                        <div class="text-center border-b border-amber-800/30 pb-1">
+                            <span class="text-[9px] font-black uppercase tracking-widest text-amber-900">🎟️ CINEMA TICKET STUB</span>
+                        </div>
+                        <div class="text-center border-t border-amber-800/30 pt-1">
+                            <span class="text-[8px] font-bold text-amber-800">ADM ONE • REEL MEMORIES</span>
+                        </div>
+                    </div>
+                `;
+            } else if (tmplId === 'newspaper') {
+                containerEl.innerHTML = `
+                    <div class="absolute inset-0 bg-[#f4f1ea] p-2 border-2 border-slate-400 flex flex-col justify-between">
+                        <div class="text-center border-b-2 border-slate-800 pb-1">
+                            <h5 class="font-serif font-black text-xs uppercase tracking-tighter text-slate-900">THE DAILY BREAKING NEWS</h5>
+                            <p class="text-[7px] italic text-slate-600">Vol. 102 • Special Edition Photobooth</p>
+                        </div>
+                    </div>
+                `;
+            } else if (tmplId === 'cingkucing') {
+                containerEl.innerHTML = `
+                    <div class="absolute inset-0 bg-[#fce4ec] p-2 border border-pink-300">
+                        <span class="absolute top-1 left-2 text-sm">🐱</span>
+                        <span class="absolute top-1 right-2 text-sm">🐾</span>
+                        <span class="absolute bottom-1 left-2 text-sm">🐾</span>
+                        <span class="absolute bottom-1 right-2 text-sm">🐱</span>
+                    </div>
+                `;
+            } else if (tmplId === 'ompreng') {
+                containerEl.innerHTML = `
+                    <div class="absolute inset-0 bg-[#e2e8f0] p-2 border-4 border-slate-300 rounded-xl shadow-inner">
+                        <div class="absolute top-1 right-2 text-[9px] font-bold text-slate-500">MBG TRAY</div>
+                    </div>
+                `;
+            } else if (tmplId === 'music-player') {
+                containerEl.innerHTML = `
+                    <div class="absolute inset-0 bg-[#18181b] p-3 text-white flex flex-col justify-between">
+                        <div class="flex items-center justify-between text-[9px] text-zinc-400">
+                            <span>PLAYING FROM ALBUM</span>
+                            <i class="fa-solid fa-ellipsis"></i>
+                        </div>
+                        <div class="border-t border-zinc-800 pt-2 text-[9px]">
+                            <div class="w-full bg-zinc-700 h-1 rounded-full mb-1">
+                                <div class="bg-pink-500 h-1 rounded-full w-2/3"></div>
+                            </div>
+                            <div class="flex justify-between text-[8px] text-zinc-400">
+                                <span>1:42</span>
+                                <span>3:30</span>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            } else if (tmplId === 'y2k-stars') {
+                containerEl.innerHTML = `
+                    <div class="absolute inset-0 bg-[#fae8ff] p-2">
+                        <span class="absolute top-2 left-2 text-purple-400 text-xs">✦</span>
+                        <span class="absolute top-2 right-2 text-purple-400 text-xs">★</span>
+                        <span class="absolute bottom-2 left-2 text-purple-400 text-xs">★</span>
+                        <span class="absolute bottom-2 right-2 text-purple-400 text-xs">✦</span>
+                    </div>
+                `;
+            }
+        }
 
         // Render Catalog Template Cards
         function renderCatalog(categoryFilter = 'all') {
@@ -418,13 +492,14 @@ html
                 
                 card.innerHTML = `
                     <div>
-                        <div class="aspect-[3/4] rounded-2xl mb-3 flex items-center justify-center p-3 relative overflow-hidden shadow-inner" style="background-color: ${tmpl.bg};">
-                            <span class="absolute top-2 right-2 bg-white/90 backdrop-blur-md text-slate-800 text-[10px] font-extrabold px-2 py-0.5 rounded-full shadow">
+                        <div class="aspect-[3/4] rounded-2xl mb-3 flex items-center justify-center p-3 relative overflow-hidden shadow-inner border border-slate-200" style="background-color: ${tmpl.bg};">
+                            <div class="card-visual-container absolute inset-0"></div>
+                            <span class="absolute top-2 right-2 bg-white/90 backdrop-blur-md text-slate-800 text-[10px] font-extrabold px-2 py-0.5 rounded-full shadow z-10">
                                 📷 ${tmpl.photosCount} Foto
                             </span>
-                            <div class="w-full text-center">
-                                <i class="fa-solid fa-photo-film text-3xl text-slate-700/50 mb-1 group-hover:scale-110 transition"></i>
-                                <p class="text-xs font-bold text-slate-700/80">${tmpl.name}</p>
+                            <div class="w-full text-center relative z-10">
+                                <i class="fa-solid fa-photo-film text-3xl ${tmpl.textColor === '#ffffff' ? 'text-white/70' : 'text-slate-700/50'} mb-1 group-hover:scale-110 transition"></i>
+                                <p class="text-xs font-bold ${tmpl.textColor === '#ffffff' ? 'text-white' : 'text-slate-800'}">${tmpl.name}</p>
                             </div>
                         </div>
                         <h4 class="font-extrabold text-sm text-slate-900 leading-tight mb-1">${tmpl.name}</h4>
@@ -435,6 +510,9 @@ html
                         <i class="fa-solid fa-arrow-right text-[10px]"></i>
                     </button>
                 `;
+
+                const visualBox = card.querySelector('.card-visual-container');
+                drawTemplateVisual(tmpl.id, visualBox);
 
                 card.addEventListener('click', () => {
                     selectTemplate(tmpl);
@@ -484,6 +562,8 @@ html
             selectedTemplate = tmpl;
             currentTemplateLabel.innerText = `Template: ${tmpl.name}`;
             previewFrame.style.backgroundColor = tmpl.bg;
+
+            drawTemplateVisual(tmpl.id, templateBgOverlay);
 
             if (tmpl.textColor) {
                 previewWatermarkText.style.color = tmpl.textColor;
@@ -755,10 +835,26 @@ html
             applyCanvasFilter(ctx);
             ctx.drawImage(videoElement, 0, 0, w, h);
 
-            // Apply Beauty Smooth Blur Blend
+            // Apply Beauty Smooth Blur & Makeup Tint Overlay
             if (beautySmoothVal > 0) {
-                const alpha = (beautySmoothVal / 100) * 0.25;
+                const alpha = (beautySmoothVal / 100) * 0.22;
                 ctx.fillStyle = `rgba(255, 240, 245, ${alpha})`;
+                ctx.fillRect(0, 0, w, h);
+            }
+
+            // Add Korean Blush / Douyin Makeup Cheek Tint Effects
+            if (activeFilter === 'filter-korean-blush' || activeFilter === 'filter-douyin-glam') {
+                const blushAlpha = 0.18;
+                const gradLeft = ctx.createRadialGradient(w * 0.35, h * 0.55, 10, w * 0.35, h * 0.55, 120);
+                gradLeft.addColorStop(0, `rgba(244, 114, 182, ${blushAlpha})`);
+                gradLeft.addColorStop(1, 'transparent');
+                ctx.fillStyle = gradLeft;
+                ctx.fillRect(0, 0, w, h);
+
+                const gradRight = ctx.createRadialGradient(w * 0.65, h * 0.55, 10, w * 0.65, h * 0.55, 120);
+                gradRight.addColorStop(0, `rgba(244, 114, 182, ${blushAlpha})`);
+                gradRight.addColorStop(1, 'transparent');
+                ctx.fillStyle = gradRight;
                 ctx.fillRect(0, 0, w, h);
             }
 
@@ -802,19 +898,22 @@ html
         function applyCanvasFilter(ctx) {
             switch (activeFilter) {
                 case 'filter-korean-blush':
-                    ctx.filter = 'brightness(1.08) contrast(1.02) saturate(1.25) sepia(0.08)';
+                    ctx.filter = 'brightness(1.08) contrast(1.02) saturate(1.28) sepia(0.06)';
+                    break;
+                case 'filter-douyin-glam':
+                    ctx.filter = 'brightness(1.12) contrast(1.04) saturate(1.35) hue-rotate(-8deg)';
                     break;
                 case 'filter-blushing-pink':
-                    ctx.filter = 'brightness(1.06) contrast(0.98) saturate(1.3) hue-rotate(-10deg)';
+                    ctx.filter = 'brightness(1.06) contrast(0.98) saturate(1.3) hue-rotate(-15deg)';
                     break;
                 case 'filter-soft-glow':
-                    ctx.filter = 'brightness(1.12) contrast(0.95) saturate(1.1)';
+                    ctx.filter = 'brightness(1.14) contrast(0.94) saturate(1.1)';
                     break;
                 case 'filter-vintage-warm':
-                    ctx.filter = 'sepia(0.3) contrast(1.05) brightness(1.02) saturate(0.9)';
+                    ctx.filter = 'sepia(0.32) contrast(1.05) brightness(1.02) saturate(0.92)';
                     break;
                 case 'filter-bw-aesthetic':
-                    ctx.filter = 'grayscale(1) contrast(1.2) brightness(0.96)';
+                    ctx.filter = 'grayscale(1) contrast(1.22) brightness(0.96)';
                     break;
                 default:
                     ctx.filter = 'none';
@@ -841,8 +940,9 @@ html
         async function buildExportCanvas() {
             const ctx = exportCanvas.getContext('2d');
             const canvasWidth = 1200;
-            const padding = 50;
+            const padding = 60;
             const photoGap = 30;
+            const headerHeight = selectedTemplate.id === 'newspaper' ? 140 : (selectedTemplate.id === 'ticket-cinema' ? 100 : 0);
             const footerHeight = 220;
 
             const count = selectedTemplate.photosCount;
@@ -852,11 +952,11 @@ html
                 photoWidth = Math.round((canvasWidth - (padding * 2) - photoGap) / 2);
                 photoHeight = Math.round(photoWidth * (3 / 4));
                 const rows = Math.ceil(count / 2);
-                canvasHeight = (padding * 2) + (photoHeight * rows) + (photoGap * (rows - 1)) + footerHeight;
+                canvasHeight = padding + headerHeight + (photoHeight * rows) + (photoGap * (rows - 1)) + footerHeight;
             } else {
                 photoWidth = canvasWidth - (padding * 2);
                 photoHeight = Math.round(photoWidth * (3 / 4));
-                canvasHeight = (padding * 2) + (photoHeight * count) + (photoGap * (count - 1)) + footerHeight;
+                canvasHeight = padding + headerHeight + (photoHeight * count) + (photoGap * (count - 1)) + footerHeight;
             }
 
             exportCanvas.width = canvasWidth;
@@ -865,6 +965,26 @@ html
             // Draw Background Frame Color
             ctx.fillStyle = selectedTemplate.bg;
             ctx.fillRect(0, 0, canvasWidth, canvasHeight);
+
+            // Draw Decorative Header Graphics
+            if (selectedTemplate.id === 'newspaper') {
+                ctx.fillStyle = '#1e293b';
+                ctx.font = 'bold 42px "Playfair Display", serif';
+                ctx.textAlign = 'center';
+                ctx.fillText("THE DAILY BREAKING NEWS", canvasWidth / 2, padding + 55);
+
+                ctx.strokeStyle = '#334155';
+                ctx.lineWidth = 4;
+                ctx.beginPath();
+                ctx.moveTo(padding, padding + 75);
+                ctx.lineTo(canvasWidth - padding, padding + 75);
+                ctx.stroke();
+            } else if (selectedTemplate.id === 'ticket-cinema') {
+                ctx.fillStyle = '#78350f';
+                ctx.font = 'bold 32px sans-serif';
+                ctx.textAlign = 'center';
+                ctx.fillText("🎟️ CINEMA TICKET STUB • REEL MEMORIES", canvasWidth / 2, padding + 45);
+            }
 
             // Draw Captured Photos
             const loadedImages = await Promise.all(capturedPhotos.map(src => {
@@ -881,10 +1001,10 @@ html
                     const col = idx % 2;
                     const row = Math.floor(idx / 2);
                     x = padding + col * (photoWidth + photoGap);
-                    y = padding + row * (photoHeight + photoGap);
+                    y = padding + headerHeight + row * (photoHeight + photoGap);
                 } else {
                     x = padding;
-                    y = padding + idx * (photoHeight + photoGap);
+                    y = padding + headerHeight + idx * (photoHeight + photoGap);
                 }
                 ctx.drawImage(img, x, y, photoWidth, photoHeight);
             });
